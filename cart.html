@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FONOMO | Cart</title>
+  <link rel="stylesheet" href="BMW.css" />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet' />
+  <link rel="shortcut icon" href="Images/Carlogo.png" type="image/x-icon" />
+</head>
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">Fonomo</a>
+    <nav class="navbar">
+      <a href="FonomoApple.html">Home</a>
+    </nav>
+    <div class="social-media">
+    </div>
+  </header>
+
+  <section class="section__container arrival__container">
+    <h2 class="section__header">Your Cart</h2>
+    <div class="arrival__grid" id="cart-items"></div>
+
+    <div style="text-align:center; margin-top: 2rem;">
+      <h3>Total: ₹<span id="cart-total">0</span></h3>
+      <button class="btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <div class="footer__bar">
+    Copyright © 2024 Fonomo. All rights reserved.
+  </div>
+
+  <script>
+    function loadCart() {
+      const cartContainer = document.getElementById('cart-items');
+      const totalDisplay = document.getElementById('cart-total');
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cartContainer.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<p>Your cart is empty.</p>';
+      }
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        const card = document.createElement('div');
+        card.className = 'arrival__card cart-item';
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" />
+          <h4>${item.title}</h4>
+          <p class="price">₹${item.price}</p>
+          <p>Quantity: 1</p>
+          <button class="btn remove-btn" data-index="${index}">Remove</button>
+        `;
+        cartContainer.appendChild(card);
+      });
+
+      totalDisplay.textContent = total;
+
+      document.querySelectorAll('.remove-btn').forEach(button => {
+        button.addEventListener('click', function () {
+          const index = this.getAttribute('data-index');
+          cart.splice(index, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          loadCart();
+        });
+      });
+    }
+
+    loadCart();
+
+    document.getElementById('checkoutBtn').addEventListener('click', function () {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      if (cart.length === 0) {
+        alert("Your cart is empty. Please add items before proceeding to checkout.");
+      } else {
+        window.location.href = "FonomoPayment.html";
+      }
+    });
+  </script>
+
+</body>
+</html>

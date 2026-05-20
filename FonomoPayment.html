@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FONOMO | Payment</title>
+  <link rel="stylesheet" href="BMW.css" />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet' />
+  <link rel="shortcut icon" href="Images/Carlogo.png" type="image/x-icon" />
+  <style>
+    .form__container {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2rem;
+      background: #f9f9f9;
+      border-radius: 1rem;
+    }
+
+    .form__container input[type="text"],
+    .form__container input[type="tel"],
+    .form__container input[type="email"] {
+      padding: 0.8rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 0.5rem;
+      width: 100%;
+    }
+
+    .form__container label {
+      font-weight: bold;
+    }
+
+    .form__container h3 {
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .form__container .btn {
+      margin-top: 1.5rem;
+      padding: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">Fonomo</a>
+    <nav class="navbar">
+      <a href="FonomoHomePage.html">Home</a>
+      <!-- <a href="HarmanMotorsAboutPage.html">About</a>
+      <a href="HarmanMotorsContactPage.html">Contact</a> -->
+    </nav>
+  </header>
+
+  <section class="section__container">
+    <h2 class="section__header">Delivery & Payment Form</h2>
+    <form id="payment-form" class="form__container">
+      
+      <h3>Delivery Details</h3>
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your full name" required />
+
+      <label>Address Line 1</label>
+      <input type="text" placeholder="House number, building, street" required />
+
+      <label>Address Line 2</label>
+      <input type="text" placeholder="Area, landmark (optional)" />
+
+      <label>City</label>
+      <input type="text" placeholder="City" required />
+
+      <label>State</label>
+      <input type="text" placeholder="State" required />
+
+      <label>PIN Code</label>
+      <input type="text" placeholder="6-digit PIN code" required />
+
+      <label>Mobile Number</label>
+      <input type="tel" placeholder="Enter your mobile number" required />
+
+      <h3>Payment Method</h3>
+      <label><input type="radio" name="payment" value="cod" checked /> Cash on Delivery</label>
+      <label><input type="radio" name="payment" value="card" /> Credit/Debit Card</label>
+      <label><input type="radio" name="payment" value="upi" /> UPI</label>
+
+      <h4>Total Payable: ₹<span id="total-amount">0</span></h4>
+
+      <button type="submit" class="btn">Confirm Order</button>
+    </form>
+  </section>
+
+  <div class="footer__bar">
+    Copyright © 2024 Fonomo. All rights reserved.
+  </div>
+
+  <script>
+    // Load cart total from localStorage
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById('total-amount').innerText = total;
+
+    // Form submission handler
+    document.getElementById('payment-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert("Order confirmed! Thank you for shopping with Fonomo.");
+      localStorage.removeItem('cart');
+      window.location.href = "FonomoHomePage.html";
+    });
+  </script>
+
+</body>
+</html>

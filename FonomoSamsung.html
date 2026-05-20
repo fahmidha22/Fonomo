@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,
+    initial-scale=1.0">
+    <title>FONOMO</title>
+    <link rel="stylesheet" href="BMW.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>   
+    <link rel="shortcut icon" type="x-icon" href="Images/Carlogo.png">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">Fonomo</a>
+
+        <nav class="navbar">
+            <a href="FonomoHomePage.html">Home</a>
+            <!-- <a href="HarmanMotorsAboutPage.html">About</a>
+            <a href="HarmanMotorsContactPage.html">Contact</a> -->
+        </nav>
+
+        <div class="social-media">
+          <a href="cart.html"><i class='bx  bx-cart'  ></i> </a>
+        </div>
+    </header>
+
+
+    <section class="section__container arrival__container" id="store">
+      <h2 class="section__header">NEW ARRIVALS</h2>
+      <div class="arrival__grid">
+        <div class="arrival__card">
+          <span>NEW</span>
+          <img src="Images/samsung-galaxy-s25-ultra-front-and-back-7.png" alt="arrival" />
+          <h4>S25 Ultra</h4>
+          <p>₹1.5L</p>
+          <!-- <button class="btn read__more">READ MORE</button> -->
+          <a href="FonomoPayment.html">
+            <button class="btn add__cart">BUY NOW</button>
+            <a href="#"><button class="btn addcart">ADD TO CART</button></a>
+          </a>
+        </div>
+        <div class="arrival__card">
+          <img src="Images/71CXhVhpM0L-removebg-preview.png" alt="arrival" />
+          <h4>S24 Ultra</h4>
+          <p>₹1L</p>
+          <!-- <button class="btn read__more">READ MORE</button> -->
+          <a href="FonomoPayment.html">
+            <button class="btn add__cart">BUY NOW</button>
+            <a href="#"><button class="btn addcart">ADD TO CART</button></a>
+          </a>
+        </div>
+        <div class="arrival__card">
+          <span>NEW</span>
+          <img src="Images/images-removebg-preview.png" alt="arrival" />
+          <h4>S25</h4>
+          <p>₹80K</p>
+          <!-- <button class="btn read__more">READ MORE</button> -->
+          <a href="FonomoPayment.html">
+            <button class="btn add__cart">BUY NOW</button>
+            <a href="#"><button class="btn addcart">ADD TO CART</button></a>
+          </a>
+        </div>
+        <div class="arrival__card">
+          <img src="Images/71IfBk7ET0L-removebg-preview.png" alt="arrival" />
+          <h4>S24</h4>
+          <p>₹60K</p>
+          <!-- <button class="btn read__more">READ MORE</button> -->
+          <a href="FonomoPayment.html">
+            <button class="btn add__cart">BUY NOW</button>
+            <a href="#"><button class="btn addcart">ADD TO CART</button></a>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="subscribe">
+      <div class="section__container subscribe__container">
+        <div>
+          <h2>Subscribe Our Newsletter</h2>
+          <p>
+            Be the first to know about our latest arrivals, exclusive offers,
+            and insider updates by subscribing to our newsletter.
+          </p>
+        </div>
+        <div>
+          <a href="HMSubscribeNewsletter.html">
+            <button class="btn">SUBSCRIBE</button>
+          </a>
+        </div>
+      </div>
+    </section>
+    <script>
+      const addToCartButtons = document.querySelectorAll('.addcart');
+      addToCartButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const card = button.closest('.arrival__card');
+          const title = card.querySelector('h4').innerText;
+          const priceText = card.querySelector('p').innerText.replace(/[₹kL]/g, '');
+          const price = parseInt(priceText.replace('.', '')) * (priceText.includes('L') ? 100000 : 1000);
+          const image = card.querySelector('img').getAttribute('src');
+    
+          let cart = JSON.parse(localStorage.getItem('cart')) || [];
+          cart.push({ title, price, image });
+          localStorage.setItem('cart', JSON.stringify(cart));
+          alert(`${title} added to cart`);
+        });
+      });
+    </script>
+    
+
+      <div class="footer__bar">
+        Copyright © 2024 Fonomo. All rights reserved.
+      </div>
+    </footer>
+
+</body>
+</html>

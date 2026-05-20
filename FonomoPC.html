@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FONOMO | PC</title>
+  <link rel="stylesheet" href="BMW.css" />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'/>
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">Fonomo</a>
+  <nav class="navbar">
+    <a href="FonomoHomePage.html">Home</a>
+  </nav>
+  <div class="social-media">
+    <a href="cart.html"><i class='bx bx-cart'></i></a>
+  </div>
+</header>
+
+<section class="section__container arrival__container">
+  <h2 class="section__header">PC COLLECTION</h2>
+  <div class="arrival__grid">
+    <div class="arrival__card">
+      <span>NEW</span>
+      <img src="Images/ryzen9.png" alt="PC1" />
+      <h4>Gaming PC Ryzen 9</h4>
+      <p>₹1.5L</p>
+      <a href="FonomoPayment.html"><button class="btn add__cart">BUY NOW</button></a>
+      <button class="btn addcart">ADD TO CART</button>
+    </div>
+    <div class="arrival__card">
+      <img src="Images/intel.png" alt="PC2" />
+      <h4>Intel i9 Tower</h4>
+      <p>₹1.3L</p>
+      <a href="FonomoPayment.html"><button class="btn add__cart">BUY NOW</button></a>
+      <button class="btn addcart">ADD TO CART</button>
+    </div>
+    <div class="arrival__card">
+      <img src="Images/budgetpc.png" alt="PC3" />
+      <h4>Budget Gaming PC</h4>
+      <p>₹70k</p>
+      <a href="FonomoPayment.html"><button class="btn add__cart">BUY NOW</button></a>
+      <button class="btn addcart">ADD TO CART</button>
+    </div>
+    <div class="arrival__card">
+      <img src="Images/hppc.png" alt="PC4" />
+      <h4>Workstation PC Xeon</h4>
+      <p>₹1.8L</p>
+      <a href="FonomoPayment.html"><button class="btn add__cart">BUY NOW</button></a>
+      <button class="btn addcart">ADD TO CART</button>
+    </div>
+  </div>
+</section>
+
+<section class="subscribe">
+      <div class="section__container subscribe__container">
+        <div>
+          <h2>Subscribe Our Newsletter</h2>
+          <p>
+            Be the first to know about our latest arrivals, exclusive offers,
+            and insider updates by subscribing to our newsletter.
+          </p>
+        </div>
+        <div>
+          <a href="HMSubscribeNewsletter.html">
+            <button class="btn">SUBSCRIBE</button>
+          </a>
+        </div>
+      </div>
+    </section>
+
+<script>
+  const addToCartButtons = document.querySelectorAll('.addcart');
+  addToCartButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.arrival__card');
+      const title = card.querySelector('h4').innerText;
+      const priceText = card.querySelector('p').innerText.replace(/[₹kL]/g, '');
+      const price = parseInt(priceText.replace('.', '')) * (priceText.includes('L') ? 100000 : 1000);
+      const image = card.querySelector('img').getAttribute('src');
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ title, price, image });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${title} added to cart`);
+    });
+  });
+</script>
+
+<div class="footer__bar">
+  Copyright © 2024 Fonomo. All rights reserved.
+</div>
+
+</body>
+</html>
